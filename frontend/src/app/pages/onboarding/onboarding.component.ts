@@ -118,10 +118,10 @@ const CATEGORY_OPTIONS = [
   `,
   styles: [`
     .onboard-page { min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; background: var(--bg); }
-    .onboard-card { background: var(--surface); border-radius: 20px; border: 1px solid var(--border); padding: 2rem; max-width: 520px; width: 100%; }
+    .onboard-card { background: var(--surface); border-radius: 0; border: 1px solid var(--border); padding: 2rem; max-width: 520px; width: 100%; }
 
     .steps { display: flex; gap: 6px; margin-bottom: 2rem; }
-    .step-dot { height: 4px; border-radius: 2px; flex: 1; background: #e5e7eb; transition: background 0.3s; }
+    .step-dot { height: 4px; border-radius: 0; flex: 1; background: #e5e7eb; transition: background 0.3s; }
     .step-dot.done   { background: rgba(96, 165, 250, 0.55); }
     .step-dot.active { background: var(--primary); }
 
@@ -130,7 +130,7 @@ const CATEGORY_OPTIONS = [
 
     .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
     .option {
-      border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 1rem;
+      border: 1.5px solid #e5e7eb; border-radius: 0; padding: 1rem;
       cursor: pointer; transition: all 0.2s; text-align: center;
     }
     .option:hover  { border-color: rgba(96, 165, 250, 0.55); background: var(--primary-light); }
@@ -141,14 +141,14 @@ const CATEGORY_OPTIONS = [
 
     .ob-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
     .ob-input {
-      padding: 11px 14px; border: 0.5px solid #d1d5db; border-radius: 9px;
+      padding: 11px 14px; border: 0.5px solid #d1d5db; border-radius: 0;
       font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.15s;
     }
     .ob-input:focus { border-color: var(--primary); }
 
     .interests-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 1.5rem; }
     .interest {
-      border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 0.75rem 0.5rem;
+      border: 1.5px solid #e5e7eb; border-radius: 0; padding: 0.75rem 0.5rem;
       cursor: pointer; text-align: center; transition: all 0.2s;
     }
     .interest:hover    { border-color: rgba(96, 165, 250, 0.55); background: var(--primary-light); }
@@ -158,7 +158,7 @@ const CATEGORY_OPTIONS = [
 
     .ob-btn {
       width: 100%; background: var(--primary); color: white; border: none;
-      padding: 13px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      padding: 13px; border-radius: 0; font-size: 15px; font-weight: 600;
       cursor: pointer; transition: background 0.15s; font-family: inherit;
     }
     .ob-btn:hover:not(:disabled) { background: var(--primary-deep); }

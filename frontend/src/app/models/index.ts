@@ -24,6 +24,7 @@ export interface BuddyProfile {
   age: number | null;
   category?: Buddy['category'];
   skills?: string[];
+  about?: string;
 }
 
 // ─── BOOKING ─────────────────────────────────────────────────────────────────

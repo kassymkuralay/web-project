@@ -412,7 +412,33 @@ class PostListCreateView(generics.ListCreateAPIView):
         return [permissions.AllowAny()]
 
     def get_queryset(self):
-        return Post.objects.all().select_related("author").order_by("-created_at")
+        qs = Post.objects.all().select_related("author").order_by("-created_at")
+
+        buddy_id_raw = (
+            self.request.query_params.get("buddyId")
+            or self.request.query_params.get("buddy_id")
+        )
+        author_id_raw = (
+            self.request.query_params.get("authorId")
+            or self.request.query_params.get("author_id")
+        )
+
+        if buddy_id_raw:
+            try:
+                buddy_id = int(str(buddy_id_raw).strip())
+            except (TypeError, ValueError):
+                buddy_id = None
+            if buddy_id:
+                qs = qs.filter(author__buddy_profile__id=buddy_id)
+        elif author_id_raw:
+            try:
+                author_id = int(str(author_id_raw).strip())
+            except (TypeError, ValueError):
+                author_id = None
+            if author_id:
+                qs = qs.filter(author_id=author_id)
+
+        return qs
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)

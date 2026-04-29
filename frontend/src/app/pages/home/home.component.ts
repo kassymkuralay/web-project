@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { BookingService } from '../../services/booking.service';
 import { PostService } from '../../services/post.service';
+import { ProfileService } from '../../services/profile.service';
 
 const FEED_TOPICS = [
   'public meetup only',
@@ -12,6 +13,8 @@ const FEED_TOPICS = [
   'emoji identity',
   'safe city stories',
 ];
+
+const UI_EMOJIS = ['🌸','🌼','🌷','🪻','🌻','💐','🍀','🌿','✨','🫧','🧋','🍓','🍒','🐼','🍋','🥑','🧁','🍯','🍵','🧸','🦋','🐣','🐶','🐱','🦊','🐨','🦁','🐸','🐧','🙂','😊','😎','🤗','🥳'];
 
 @Component({
   selector: 'app-home',
@@ -112,12 +115,12 @@ const FEED_TOPICS = [
                   <button
                     class="like-btn"
                     type="button"
-                    [class.liked]="p.likedByMe"
+                    [class.liked]="p.likedByMe === true"
                     [disabled]="!auth.isLoggedIn()"
                     (click)="toggleLike(p.id, $event)"
                     title="Like"
                   >
-                    <span class="heart">{{ p.likedByMe ? '♥' : '♡' }}</span>
+                    <span class="heart">♥</span>
                     <span class="like-count">{{ p.likesCount }}</span>
                   </button>
                   <button class="open-btn" (click)="invite(p.buddyId)">Invite</button>
@@ -133,7 +136,7 @@ const FEED_TOPICS = [
 	          <div class="panel-title">Account</div>
 	          @if (auth.isLoggedIn()) {
 	            <div class="peek-user">
-              <div class="peek-emoji">😊</div>
+              <div class="peek-emoji">{{ accountEmoji() }}</div>
               <div>
                 <div class="peek-name">{{ auth.user()?.name || 'User' }}</div>
                 <div class="muted">{{ auth.user()?.email }}</div>
@@ -170,9 +173,9 @@ const FEED_TOPICS = [
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 0;
       padding: 18px;
-      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+      box-shadow: none;
     }
     .hero-panel { background: var(--primary-light); }
     .hero-badge {
@@ -209,7 +212,7 @@ const FEED_TOPICS = [
     .composer-avatar {
       width: 52px;
       height: 52px;
-      border-radius: 50%;
+      border-radius: 0;
       display: grid;
       place-items: center;
       font-size: 24px;
@@ -245,7 +248,7 @@ const FEED_TOPICS = [
     .thread-avatar {
       width: 48px;
       height: 48px;
-      border-radius: 50%;
+      border-radius: 0;
       display: grid;
       place-items: center;
       font-size: 24px;
@@ -297,11 +300,11 @@ const FEED_TOPICS = [
     }
     .open-btn:hover{background: #e5e7eb}
     .like-btn {
-      border: 1px solid var(--border);
-      background: white;
-      color: var(--gray-700);
-      border-radius: 999px;
-      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      color: var(--gray-500);
+      border-radius: 0;
+      padding: 0;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
@@ -309,17 +312,17 @@ const FEED_TOPICS = [
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      min-height: 34px;
+      min-height: auto;
     }
     .like-btn:disabled { cursor: not-allowed; opacity: 0.6; }
-    .like-btn.liked { border-color: rgba(239, 68, 68, 0.35); color: #ef4444; }
+    .like-btn.liked { color: #ef4444; }
     .heart { font-size: 14px; line-height: 1; }
     .like-count { font-variant-numeric: tabular-nums; }
     .peek-user { display: flex; align-items: center; gap: 12px; }
     .peek-emoji, .meeting-emoji {
       width: 48px;
       height: 48px;
-      border-radius: 50%;
+      border-radius: 0;
       display: grid;
       place-items: center;
       background: var(--primary-light);
@@ -368,8 +371,20 @@ export class HomeComponent {
     public postService: PostService,
     public auth: AuthService,
     public bookingService: BookingService,
+    public profileService: ProfileService,
     public router: Router
   ) {}
+
+  accountEmoji(): string {
+    const fromProfile = this.profileService.profile()?.emoji?.trim();
+    if (fromProfile) return fromProfile;
+    const id = this.auth.user()?.id ?? 0;
+    return UI_EMOJIS[Math.abs(id) % UI_EMOJIS.length] ?? '🙂';
+  }
+
+  meetingEmoji(buddyId: number): string {
+    return UI_EMOJIS[Math.abs(buddyId) % UI_EMOJIS.length] ?? '🙂';
+  }
 
   goFindBuddy(): void {
     this.router.navigate([this.auth.isLoggedIn() ? '/companions' : '/auth']);

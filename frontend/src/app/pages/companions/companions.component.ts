@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { BuddyService } from '../../services/buddy.service';
 import { BuddyCardComponent } from '../../components/buddy-card/buddy-card.component';
+import { Buddy } from '../../models';
 
 const FILTERS = [
   { value: 'all',       label: 'All' },
@@ -8,6 +9,12 @@ const FILTERS = [
   { value: 'intellect', label: 'Intellectual' },
   { value: 'culture',   label: 'Culture' },
   { value: 'outdoor',   label: 'Outdoors' },
+];
+
+const PEOPLE_EMOJIS = [
+  '🌸', '🌼', '🌷', '🪻', '🌻', '💐', '🍀', '🌿', '🫧', '✨',
+  '🧋', '🍓', '🍒', '🐼', '🍋', '🥑', '🧁', '🍯', '🍵', '🧸',
+  '🦋', '🐣', '🐶', '🐱', '🦊', '🐨', '🦁', '🐸', '🐧', '🙂',
 ];
 
 @Component({
@@ -41,7 +48,7 @@ const FILTERS = [
           @for (buddy of buddyService.filtered(); track buddy.id) {
             <article class="person-card" (click)="openBuddy(buddy.id)">
               <div class="person-head">
-                <div class="emoji">{{ buddy.emoji }}</div>
+                <div class="emoji">{{ emojiFor(buddy) }}</div>
                 <div class="person-copy">
                   <div class="name-row">
                     <h2>{{ buddy.name }}</h2>
@@ -108,18 +115,18 @@ const FILTERS = [
     .person-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 28px;
+      border-radius: 0;
       padding: 18px;
-      box-shadow: 0 16px 60px rgba(17, 24, 39, 0.08);
+      box-shadow: none;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color 0.18s ease;
     }
-    .person-card:hover { transform: translateY(-3px); box-shadow: 0 22px 64px rgba(17, 24, 39, 0.12); }
+    .person-card:hover { border-color: rgba(96, 165, 250, 0.35); }
     .person-head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
     .emoji {
       width: 62px;
       height: 62px;
-      border-radius: 20px;
+      border-radius: 0;
       display: grid;
       place-items: center;
       background: var(--primary-light);
@@ -175,6 +182,13 @@ const FILTERS = [
 export class CompanionsComponent {
   filters = FILTERS;
   constructor(public buddyService: BuddyService) {}
+
+  emojiFor(buddy: Buddy): string {
+    const fromProfile = (buddy.emoji ?? '').trim();
+    if (fromProfile) return fromProfile;
+    const idx = Math.abs(Number(buddy.id) || 0) % PEOPLE_EMOJIS.length;
+    return PEOPLE_EMOJIS[idx] ?? '🙂';
+  }
 
   openBuddy(id: number): void {
     window.location.href = `/companion/${id}`;

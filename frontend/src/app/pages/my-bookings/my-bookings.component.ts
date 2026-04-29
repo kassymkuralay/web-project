@@ -188,7 +188,7 @@ type CalendarMonth = {
     .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray-500); font-weight: 800; margin-bottom: 8px; }
     .title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
     .head-note { max-width: 420px; font-size: 13px; color: var(--gray-500); }
-    .checkin-banner { display: flex; align-items: center; gap: 10px; background: var(--amber-100); border: 1px solid var(--amber-500); border-radius: 16px; padding: 12px 14px; margin-bottom: 20px; flex-wrap: wrap; font-size: 13px; }
+    .checkin-banner { display: flex; align-items: center; gap: 10px; background: var(--amber-100); border: 1px solid var(--amber-500); border-radius: 0; padding: 12px 14px; margin-bottom: 20px; flex-wrap: wrap; font-size: 13px; }
     .checkin-info { flex: 1; display: flex; flex-direction: column; gap: 2px; color: #92400e; }
 	    .btn-safe, .btn-help, .primary-btn, .ghost-btn, .end-btn, .sos-btn, .safe-btn, .danger-btn {
 	      border: 1px solid var(--border);
@@ -209,11 +209,11 @@ type CalendarMonth = {
     .calendar-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 0;
       padding: 18px;
       max-height: calc(100vh - 130px);
       overflow: auto;
-      box-shadow: 0 16px 40px rgba(17, 24, 39, 0.06);
+      box-shadow: none;
     }
     .month-card + .month-card { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
     .month-header { font-size: 18px; font-weight: 800; color: var(--gray-900); margin-bottom: 10px; }
@@ -249,9 +249,9 @@ type CalendarMonth = {
     .detail-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 0;
       padding: 22px;
-      box-shadow: 0 16px 40px rgba(17, 24, 39, 0.06);
+      box-shadow: none;
       position: sticky;
       top: 94px;
     }

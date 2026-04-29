@@ -127,7 +127,7 @@ class MyBuddyProfileSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Buddy
-        fields = ["id", "name", "emoji", "location", "age", "category", "skills"]
+        fields = ["id", "name", "emoji", "location", "age", "category", "skills", "about"]
 
     def validate_skills(self, value):
         if value is None:
@@ -160,6 +160,7 @@ class MyBuddyProfileSerializer(serializers.ModelSerializer):
             "age": data["age"],
             "category": data.get("category"),
             "skills": data.get("skills") or [],
+            "about": data.get("about") or "",
         }
 
     def update(self, instance, validated_data):

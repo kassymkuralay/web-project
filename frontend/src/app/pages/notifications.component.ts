@@ -46,14 +46,14 @@ import { Invitation, LikeNotification } from '../models';
               @for (n of likeList(); track n.id) {
                 <article class="card">
                   <div class="row">
-                    <div class="emoji">{{ n.fromBuddy?.emoji ?? '❤️' }}</div>
+                    <div class="emoji">{{ n.fromBuddy?.emoji ?? '💗' }}</div>
                     <div class="copy">
                       <div class="title">
                         <strong>{{ n.fromBuddy?.name ?? 'Someone' }}</strong> liked your post
                       </div>
                       <div class="meta">{{ n.createdAt | date:'d MMM, HH:mm' }}</div>
                     </div>
-                    <span class="status accepted">Like</span>
+                    <span class="like-heart" aria-label="Liked">♥</span>
                   </div>
                 </article>
               }
@@ -75,7 +75,7 @@ import { Invitation, LikeNotification } from '../models';
               @for (inv of activeList(); track inv.id) {
                 <article class="card">
                   <div class="row">
-                    <div class="emoji">{{ (tab() === 'incoming' ? inv.fromBuddy?.emoji : inv.toBuddy?.emoji) ?? '🤝' }}</div>
+                    <div class="emoji">{{ (tab() === 'incoming' ? inv.fromBuddy?.emoji : inv.toBuddy?.emoji) ?? '📩' }}</div>
                     <div class="copy">
                       <div class="title">
                         @if (tab() === 'incoming') {
@@ -125,9 +125,9 @@ import { Invitation, LikeNotification } from '../models';
     .tab.active { background: var(--primary-light); color: var(--primary-deep); border-color: rgba(96, 165, 250, 0.35); }
     .pill { background: var(--primary); color: white; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
 
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06); }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 0; padding: 16px; box-shadow: none; }
     .list { display: flex; flex-direction: column; gap: 12px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 0; padding: 16px; box-shadow: none; }
     .row { display: flex; gap: 12px; align-items: center; }
     .emoji { width: 52px; height: 52px; border-radius: 16px; background: var(--primary-light); border: 1px solid var(--border); display: grid; place-items: center; font-size: 24px; flex-shrink: 0; }
     .copy { flex: 1; min-width: 0; }
@@ -138,6 +138,7 @@ import { Invitation, LikeNotification } from '../models';
     .status.pending { background: var(--primary-light); color: var(--primary-deep); border-color: rgba(96, 165, 250, 0.35); }
     .status.accepted { background: var(--accent-light); color: var(--accent-deep); border-color: var(--emerald-200); }
     .status.declined { background: var(--rose-100); color: var(--rose-600); border-color: rgba(244, 63, 94, 0.35); }
+    .like-heart { font-size: 18px; line-height: 1; color: #ef4444; font-weight: 900; }
 
     .actions { display: flex; gap: 10px; margin-top: 12px; }
     .primary-btn, .danger-btn { border: none; border-radius: 999px; padding: 10px 14px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }

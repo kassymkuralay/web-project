@@ -64,6 +64,18 @@ export class PostService {
     this.refreshPosts();
   }
 
+  fetchPostsForBuddy(buddyId: number) {
+    return this.http
+      .get<unknown>(`${environment.apiUrl}/posts/?buddyId=${encodeURIComponent(String(buddyId))}`)
+      .pipe(
+        map((res) => unwrapResults<ApiPost>(res).map(mapPost)),
+        catchError((err) => {
+          console.error('[DayBuddy] Failed to load buddy posts:', err);
+          return of([]);
+        }),
+      );
+  }
+
   refreshPosts(): void {
     this._loading.set(true);
     this._error.set(null);

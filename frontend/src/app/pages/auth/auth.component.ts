@@ -56,19 +56,19 @@ import { HttpErrorResponse } from '@angular/common/http';
   `,
   styles: [`
     .auth-page { min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; background: var(--bg); }
-    .auth-card { background: var(--surface); border-radius: 20px; border: 1px solid var(--border); padding: 2rem; max-width: 400px; width: 100%; }
+    .auth-card { background: var(--surface); border-radius: 0; border: 1px solid var(--border); padding: 2rem; max-width: 400px; width: 100%; }
     .auth-logo { font-size: 24px; font-weight: 700; color: var(--primary); text-align: center; }
     .auth-tagline { font-size: 13px; color: #6b7280; text-align: center; margin: 4px 0 1.5rem; }
-    .auth-tabs { display: flex; background: var(--gray-100); border-radius: 9px; padding: 3px; margin-bottom: 1.5rem; }
-    .auth-tab { flex: 1; padding: 7px; text-align: center; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 7px; color: #6b7280; background: none; border: none; transition: all 0.15s; font-family: inherit; }
+    .auth-tabs { display: flex; background: var(--gray-100); border-radius: 0; padding: 3px; margin-bottom: 1.5rem; }
+    .auth-tab { flex: 1; padding: 7px; text-align: center; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 0; color: #6b7280; background: none; border: none; transition: all 0.15s; font-family: inherit; }
     .auth-tab.active { background: var(--surface); color: #111827; }
     .auth-form { display: flex; flex-direction: column; gap: 10px; }
     .auth-row { display: flex; gap: 8px; }
-    .auth-input { width: 100%; padding: 11px 14px; border: 0.5px solid #d1d5db; border-radius: 9px; font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.15s; }
+    .auth-input { width: 100%; padding: 11px 14px; border: 0.5px solid #d1d5db; border-radius: 0; font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.15s; }
     .auth-input:focus { border-color: var(--primary); }
-    .auth-notice { background: #ecfdf5; border: 0.5px solid #a7f3d0; color: #047857; font-size: 11px; padding: 8px 10px; border-radius: 7px; }
+    .auth-notice { background: #ecfdf5; border: 0.5px solid #a7f3d0; color: #047857; font-size: 11px; padding: 8px 10px; border-radius: 0; }
     .auth-error  { font-size: 12px; color: #e11d48; margin: 0; }
-    .auth-submit { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+    .auth-submit { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 0; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.15s; }
     .auth-submit:hover:not(:disabled) { background: var(--primary-deep); }
     .auth-submit:disabled { background: #d1d5db; cursor: not-allowed; }
   `],

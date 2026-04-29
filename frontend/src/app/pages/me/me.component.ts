@@ -27,10 +27,10 @@ function bookingTimestamp(b: Booking): number {
           <a class="btn btn-primary" routerLink="/auth">Log in</a>
         </div>
       } @else {
-        <div class="profile-shell">
+            <div class="profile-shell">
           <div class="profile-card">
             <div class="profile-head">
-              <div class="emoji-badge">😊</div>
+              <div class="emoji-badge">{{ profileService.profile()?.emoji || '🙂' }}</div>
               <div class="profile-main">
                 <div class="name">{{ displayName() }}</div>
                 <div class="handle">&#64;{{ handle() }} · Age {{ profileService.profile()?.age ?? '—' }}</div>
@@ -40,6 +40,9 @@ function bookingTimestamp(b: Booking): number {
                   </div>
                   <span class="trust-text">Trust {{ profileTrust() }}</span>
                 </div>
+                @if (profileService.profile()?.about) {
+                  <div class="about-line">{{ profileService.profile()?.about }}</div>
+                }
               </div>
               <button class="btn btn-secondary" (click)="toggleEdit()">Edit profile</button>
             </div>
@@ -53,8 +56,32 @@ function bookingTimestamp(b: Booking): number {
                   </div>
                   <div class="edit-field">
                     <label>Emoji</label>
-                    <input value="😊" />
+                    <input [(ngModel)]="emojiDraft" placeholder="🙂" />
                   </div>
+                </div>
+                <div class="edit-row">
+                  <div class="edit-field">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-primary" type="button" [disabled]="profileService.saving()" (click)="saveEmoji()">
+                      @if (profileService.saving()) { Saving… } @else { Save emoji }
+                    </button>
+                  </div>
+                  <div class="edit-field"></div>
+                </div>
+                <div class="edit-row">
+                  <div class="edit-field full">
+                    <label>Profile story</label>
+                    <textarea rows="3" [(ngModel)]="aboutDraft" placeholder="Write a short description…"></textarea>
+                  </div>
+                </div>
+                <div class="edit-row">
+                  <div class="edit-field">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-primary" type="button" [disabled]="profileService.saving()" (click)="saveAbout()">
+                      @if (profileService.saving()) { Saving… } @else { Save description }
+                    </button>
+                  </div>
+                  <div class="edit-field"></div>
                 </div>
 	                <div class="edit-row">
 	                  <div class="edit-field">
@@ -225,16 +252,17 @@ function bookingTimestamp(b: Booking): number {
     </div>
   `,
   styles: [`
-    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem; }
-    .profile-shell { background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 1.5rem; box-shadow: 0 18px 60px rgba(17, 24, 39, 0.08); }
-    .card { background: white; border-radius: 16px; border: 1px solid #e5e7eb; padding: 1.25rem; }
+    .wrap { max-width: none; margin: 0; padding: 0; }
+    .profile-shell { background: transparent; border: none; border-radius: 0; padding: 0; box-shadow: none; }
+    .card { background: transparent; border-radius: 0; border: none; padding: 1.25rem; }
     .card-title { font-size: 12px; font-weight: 800; color: #6b7280; text-transform: uppercase; letter-spacing: 0.12em; }
     .muted { color: #6b7280; font-size: 13px; margin: 0.5rem 0 0; line-height: 1.55; }
     .profile-head { display: flex; align-items: center; gap: 14px; }
     .profile-main { flex: 1; min-width: 0; }
-    .emoji-badge { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-light); font-size: 36px; }
+    .emoji-badge { width: 80px; height: 80px; border-radius: 0; display: grid; place-items: center; background: var(--primary-light); font-size: 36px; }
     .name { font-size: 24px; font-weight: 800; color: #111827; }
     .handle { font-size: 14px; color: #6b7280; margin-top: 2px; }
+    .about-line { margin-top: 10px; font-size: 14px; color: #111827; line-height: 1.6; max-width: 760px; }
     .trust-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
     .trust-bar-bg { width: 80px; height: 4px; background: #e5e7eb; border-radius: 2px; }
     .trust-bar-fill { height: 4px; background: var(--accent); border-radius: 2px; }
@@ -242,7 +270,9 @@ function bookingTimestamp(b: Booking): number {
     .edit-box { margin-top: 18px; padding-top: 18px; border-top: 1px solid #e5e7eb; }
     .edit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
     .edit-field label { display: block; font-size: 12px; font-weight: 700; color: #6b7280; margin-bottom: 6px; }
-    .edit-field input, .edit-field select { width: 100%; border: 1px solid #d1d5db; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-family: inherit; }
+    .edit-field input, .edit-field select, .edit-field textarea { width: 100%; border: 1px solid #d1d5db; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-family: inherit; }
+    .edit-field textarea { resize: vertical; min-height: 74px; }
+    .edit-field.full { grid-column: 1 / -1; }
     .developer-box { margin-top: 14px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; }
     .developer-title { font-size: 11px; font-weight: 800; color: #6b7280; text-transform: uppercase; letter-spacing: 0.08em; }
     .token-value { font-size: 12px; font-weight: 700; color: #111827; margin-top: 8px; word-break: break-all; }
@@ -362,6 +392,8 @@ export class MeComponent {
   showEdit = signal(false);
   activeTab = signal<'threads' | 'meetups' | 'reviews'>('threads');
   newPost = '';
+  emojiDraft = '';
+  aboutDraft = '';
   ageDraft = '';
   categoryDraft: 'sport' | 'intellect' | 'culture' | 'outdoor' = 'outdoor';
   ageError = signal<string | null>(null);
@@ -446,6 +478,8 @@ export class MeComponent {
     this.ageError.set(null);
 
 	    if (next) {
+        this.emojiDraft = (this.profileService.profile()?.emoji ?? '').trim() || '🙂';
+        this.aboutDraft = (this.profileService.profile()?.about ?? '').trim();
 	      const age = this.profileService.profile()?.age;
 	      this.ageDraft = age === null || age === undefined ? '' : String(age);
 	      const category = this.profileService.profile()?.category;
@@ -485,6 +519,16 @@ export class MeComponent {
 	    this.ageError.set(null);
 	    this.profileService.saveProfile({ category: this.categoryDraft }).subscribe();
 	  }
+
+    saveEmoji(): void {
+      const nextEmoji = (this.emojiDraft ?? '').trim() || '🙂';
+      this.profileService.saveProfile({ emoji: nextEmoji }).subscribe();
+    }
+
+    saveAbout(): void {
+      const nextAbout = (this.aboutDraft ?? '').trim();
+      this.profileService.saveProfile({ about: nextAbout }).subscribe();
+    }
 
 	  togglePostMenu(postId: number): void {
 	    this.openPostMenuId.set(this.openPostMenuId() === postId ? null : postId);

@@ -97,11 +97,12 @@ import { ProfileService } from './services/profile.service';
       gap: 8px;
       min-height: 42px;
       padding: 0 14px;
-      border-radius: 999px;
+      border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
       color: var(--gray-600);
       text-decoration: none;
+      border: none;
     }
     .nav-pill {
       min-width: 20px;
@@ -117,17 +118,14 @@ import { ProfileService } from './services/profile.service';
       justify-content: center;
       line-height: 1;
     }
-    .nav-link.active {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-    .nav-link:hover { background: var(--gray-100); text-decoration: none; }
+    .nav-link.active { background: transparent; color: var(--primary); }
+    .nav-link:hover { background: transparent; text-decoration: none; }
     .nav-icon { font-size: 16px; }
     .topbar-actions { display: flex; align-items: center; gap: 10px; }
     .action-link, .action-cta, .action-ghost {
       min-height: 42px;
       padding: 0 14px;
-      border-radius: 999px;
+      border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -138,8 +136,8 @@ import { ProfileService } from './services/profile.service';
       font-family: inherit;
       cursor: pointer;
     }
-    .action-link { background: var(--primary-light); color: var(--primary); }
-    .action-cta { background: var(--primary); color: white; }
+    .action-link { background: transparent; color: var(--primary); border: 1px solid rgba(96, 165, 250, 0.45); }
+    .action-cta { background: var(--primary); color: white; border: 1px solid transparent; }
     .action-ghost { background: white; color: var(--gray-600); border: 1px solid var(--border); }
     .page { padding: 28px; }
 
